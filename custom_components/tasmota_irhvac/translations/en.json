@@ -1,1 +1,122 @@
-
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Step 1 of 3: MQTT, Protocol & Sensors",
+        "description": "Configure Tasmota MQTT topics, AC protocol details, and external sensors.",
+        "data": {
+          "name": "Device Name",
+          "command_topic": "Command Topic (cmnd/.../irhvac)",
+          "state_topic": "Primary State Topic (tele/.../RESULT)",
+          "state_topic_2": "Secondary State Topic (stat/.../RESULT, optional)",
+          "availability_topic": "Availability Topic (tele/.../LWT, optional)",
+          "vendor": "AC Vendor (e.g., ELECTRA_AC, DAIKIN, MITSUBISHI_AC)",
+          "protocol": "Protocol (optional)",
+          "hvac_model": "HVAC Model (default: -1)",
+          "celsius_mode": "Celsius Mode",
+          "mqtt_delay": "MQTT Command Delay (seconds)",
+          "temperature_sensor": "Room Temperature Sensor (optional)",
+          "humidity_sensor": "Room Humidity Sensor (optional)",
+          "power_sensor": "AC Power Binary Sensor (optional)"
+        }
+      },
+      "climate": {
+        "title": "Step 2 of 3: Temperatures, Modes & Fan/Swing",
+        "description": "Set temperature limits, preset temperatures, and supported HVAC/Fan/Swing lists.",
+        "data": {
+          "min_temp": "Minimum Temperature",
+          "max_temp": "Maximum Temperature",
+          "target_temp": "Initial Target Temperature",
+          "away_temp": "Away Mode Temperature",
+          "precision": "Temperature Precision",
+          "initial_operation_mode": "Initial Operation Mode",
+          "supported_modes": "Supported HVAC Modes",
+          "supported_fan_speeds": "Supported Fan Speeds",
+          "supported_swing_list": "Supported Swing Modes",
+          "default_swingv": "Default Vertical Swing (e.g., high, auto, off)",
+          "default_swingh": "Default Horizontal Swing (e.g., left, auto, off)"
+        }
+      },
+      "advanced": {
+        "title": "Step 3 of 3: Default Flags, Toggles & Special Modes",
+        "description": "Configure default AC feature states, toggle-only flags, and off-state behavior.",
+        "data": {
+          "default_quiet_mode": "Default Quiet Mode",
+          "default_turbo_mode": "Default Turbo Mode",
+          "default_econo_mode": "Default Econo Mode",
+          "default_light_mode": "Default Light Mode",
+          "default_filter_mode": "Default Filter Mode",
+          "default_clean_mode": "Default Clean Mode",
+          "default_beep_mode": "Default Beep Mode",
+          "default_sleep_mode": "Default Sleep Mode (default: -1)",
+          "keep_mode_when_off": "Keep last HVAC mode when turned off",
+          "ignore_off_temp": "Ignore temperature reported when AC is turned off",
+          "special_mode": "Special Mode (post-operation mode, e.g., clean)",
+          "toggle_list": "Toggle Properties (features that do not retain On state)"
+        }
+      }
+    },
+    "error": {
+      "invalid_topic": "Command topic cannot be empty.",
+      "invalid_vendor": "Vendor name is required by Tasmota IRHVAC."
+    },
+    "abort": {
+      "already_configured": "This Tasmota IRHVAC device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Step 1 of 3: MQTT, Protocol & Sensors",
+        "data": {
+          "name": "Device Name",
+          "command_topic": "Command Topic",
+          "state_topic": "Primary State Topic",
+          "state_topic_2": "Secondary State Topic",
+          "availability_topic": "Availability Topic",
+          "vendor": "AC Vendor",
+          "protocol": "Protocol",
+          "hvac_model": "HVAC Model",
+          "celsius_mode": "Celsius Mode",
+          "mqtt_delay": "MQTT Command Delay (seconds)",
+          "temperature_sensor": "Room Temperature Sensor",
+          "humidity_sensor": "Room Humidity Sensor",
+          "power_sensor": "AC Power Binary Sensor"
+        }
+      },
+      "climate": {
+        "title": "Step 2 of 3: Temperatures, Modes & Fan/Swing",
+        "data": {
+          "min_temp": "Minimum Temperature",
+          "max_temp": "Maximum Temperature",
+          "target_temp": "Initial Target Temperature",
+          "away_temp": "Away Mode Temperature",
+          "precision": "Temperature Precision",
+          "initial_operation_mode": "Initial Operation Mode",
+          "supported_modes": "Supported HVAC Modes",
+          "supported_fan_speeds": "Supported Fan Speeds",
+          "supported_swing_list": "Supported Swing Modes",
+          "default_swingv": "Default Vertical Swing",
+          "default_swingh": "Default Horizontal Swing"
+        }
+      },
+      "advanced": {
+        "title": "Step 3 of 3: Default Flags, Toggles & Special Modes",
+        "data": {
+          "default_quiet_mode": "Default Quiet Mode",
+          "default_turbo_mode": "Default Turbo Mode",
+          "default_econo_mode": "Default Econo Mode",
+          "default_light_mode": "Default Light Mode",
+          "default_filter_mode": "Default Filter Mode",
+          "default_clean_mode": "Default Clean Mode",
+          "default_beep_mode": "Default Beep Mode",
+          "default_sleep_mode": "Default Sleep Mode",
+          "keep_mode_when_off": "Keep last HVAC mode when turned off",
+          "ignore_off_temp": "Ignore temperature reported when AC is turned off",
+          "special_mode": "Special Mode",
+          "toggle_list": "Toggle Properties"
+        }
+      }
+    }
+  }
+}
